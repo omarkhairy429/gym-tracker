@@ -1,0 +1,21 @@
+server:
+  port: 8080
+  forward-headers-strategy: framework
+  error:
+    include-message: always
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/gym}
+    username: ${SPRING_DATASOURCE_USERNAME:gym}
+    password: ${SPRING_DATASOURCE_PASSWORD:gym}
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+app:
+  jwt-secret: ${JWT_SECRET:change-me-change-me-change-me-change-me-32+}
+  jwt-days: 30
+  registration-enabled: ${APP_REGISTRATION_ENABLED:true}
+  upload-dir: ${APP_UPLOAD_DIR:/data/uploads}
+  # Seeded exercise photos are loaded from here. Point to /media/exercises/ if you self-host them.
+  exercise-image-base: ${APP_EXERCISE_IMAGE_BASE:https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises}
